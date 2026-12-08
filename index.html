@@ -99,6 +99,16 @@ section{padding-block:clamp(56px,8vw,96px)}
 .total .v{font-weight:700}
 .neg{color:var(--neg)!important}
 .hint{font-size:13px;color:var(--t3);margin:0}
+/* toggletips: hover with a mouse, tap on touch, focus with the keyboard */
+.tip{position:relative;flex:none;width:17px;height:17px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--t2);font:600 10.5px/1 Geist,var(--sys);font-style:normal;display:inline-grid;place-items:center;padding:0;cursor:help;transition:color .15s,border-color .15s,background .15s}
+.tip::before{content:"";position:absolute;inset:-12px}
+.tip:hover,.tip[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:var(--accentSoft)}
+button.flag{border:0;font-family:inherit;cursor:help}
+button.flag:hover,button.flag[aria-expanded="true"]{box-shadow:0 0 0 1px var(--warnText)}
+#tipbox{position:absolute;z-index:40;max-width:min(280px,calc(100vw - 32px));background:#2E323B;color:var(--text);font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);pointer-events:none;animation:tipin .14s ease}
+#tipbox::before{content:"";position:absolute;top:-5px;left:var(--ax,16px);width:10px;height:10px;background:#2E323B;transform:rotate(45deg);border-radius:2px}
+#tipbox.up::before{top:auto;bottom:-5px}
+@keyframes tipin{from{opacity:0;transform:translateY(-3px)}}
 .reset{font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer}
 
 /* how it works */
@@ -236,16 +246,16 @@ footer a:hover{color:var(--text)}
       </div>
       <div class="plan" aria-live="polite">
         <div class="band on">
-          <div class="row"><span class="l">Coming in</span><span class="v" id="o-in">$3,200</span></div>
+          <div class="row"><span class="l">Coming in<button class="tip" type="button" data-tip="Your take-home pay for the month, plus any extra money that lands, like a refund or a gift." aria-label="What Coming in means">i</button></span><span class="v" id="o-in">$3,200</span></div>
           <div class="bar" aria-hidden="true"><i id="b1" style="background:var(--bills)"></i><i id="b2" style="background:var(--neg)"></i><i id="b3" style="background:var(--accent)"></i><i id="b4" style="background:var(--pos)"></i></div>
         </div>
         <div class="rule"></div>
-        <div class="band on row"><span class="l"><i class="dot" style="background:var(--bills)"></i>Bills</span><span class="v" id="o-bills">−$1,400</span></div>
-        <div class="band row"><span class="l"><i class="dot" style="background:var(--neg)"></i>Spent so far</span><span class="v" id="o-spent">−$620</span></div>
-        <div class="band on row"><span class="l"><i class="dot" style="background:var(--accent)"></i>Set aside</span><span class="v" id="o-set">$300</span></div>
-        <div class="band row"><span class="l"><i class="dot" style="background:var(--pos)"></i>Left</span><span class="v" id="o-left">$880</span></div>
+        <div class="band on row"><span class="l"><i class="dot" style="background:var(--bills)"></i>Bills<button class="tip" type="button" data-tip="What’s due every month no matter what: rent, utilities, phone, subscriptions." aria-label="What Bills means">i</button></span><span class="v" id="o-bills">−$1,400</span></div>
+        <div class="band row"><span class="l"><i class="dot" style="background:var(--neg)"></i>Spent so far<button class="tip" type="button" data-tip="Everyday spending this month, like groceries, dining and gas. In the app it comes from your screenshots." aria-label="What Spent so far means">i</button></span><span class="v" id="o-spent">−$620</span></div>
+        <div class="band on row"><span class="l"><i class="dot" style="background:var(--accent)"></i>Set aside<button class="tip" type="button" data-tip="Money you put away first for something you’re saving toward, like a trip or an emergency fund." aria-label="What Set aside means">i</button></span><span class="v" id="o-set">$300</span></div>
+        <div class="band row"><span class="l"><i class="dot" style="background:var(--pos)"></i>Left<button class="tip" type="button" data-tip="What’s still free to spend after bills, spending and set-asides. Red means the month is short." aria-label="What Left means">i</button></span><span class="v" id="o-left">$880</span></div>
         <div class="rule"></div>
-        <div class="band on row total"><span class="l">On track to save</span><span class="v" id="o-total">$1,180</span></div>
+        <div class="band on row total"><span class="l">On track to save<button class="tip" type="button" data-tip="Set aside plus Left: what you keep if the rest of the month goes like this. Red means more is going out than coming in." aria-label="What On track to save means">i</button></span><span class="v" id="o-total">$1,180</span></div>
       </div>
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
         <p class="hint">Example only. Nothing you type here leaves this page.</p>
@@ -300,7 +310,7 @@ footer a:hover{color:var(--text)}
         <div class="mini">
           <div class="r"><span>Trader Joe's</span><b>−$64.12</b></div>
           <div class="r"><span>Payroll deposit</span><b style="color:var(--pos)">+$1,600.00</b></div>
-          <div class="r"><span>Blue Bottle Coffee <span class="chg-flag" style="font-size:11px;font-weight:700;color:var(--warnText);background:var(--warnSoft);border-radius:6px;padding:2px 6px;margin-left:4px">Check</span></span><b>−$4.50</b></div>
+          <div class="r"><span>Blue Bottle Coffee <button type="button" class="flag" data-tip="The AI wasn’t sure about this charge, so it’s flagged for you to look at before it’s saved." aria-label="Check: why this is flagged" style="font-size:11px;font-weight:700;color:var(--warnText);background:var(--warnSoft);border-radius:6px;padding:2px 6px;margin-left:4px">Check</button></span><b>−$4.50</b></div>
           <div class="cap">3 charges read · 1 to check</div>
         </div>
       </div>
@@ -418,6 +428,8 @@ footer a:hover{color:var(--text)}
 
 <div class="mbar"><a class="btn btn-accent" href="https://simplysave.expo.app">Start free</a><a class="btn btn-quiet" href="#faq-apps" data-open="faq-apps">Get the app</a></div>
 
+<div id="tipbox" role="tooltip" hidden></div>
+
 <script>
 {
   const $ = (id) => document.getElementById(id);
@@ -468,7 +480,7 @@ footer a:hover{color:var(--text)}
       const d = document.createElement('div');
       d.className = 'chg' + (r[4] === 'inc' ? ' inc' : '');
       d.innerHTML = '<span class="m"><i class="dot" style="background:' + r[3] + '"></i><span>' + r[0] +
-        '<div class="cat">' + r[1] + '</div></span>' + (r[4] === 'flag' ? '<span class="flag">Check</span>' : '') +
+        '<div class="cat">' + r[1] + '</div></span>' + (r[4] === 'flag' ? '<button type="button" class="flag" data-tip="The AI wasn’t sure about this charge, so it’s flagged for you to look at before it’s saved." aria-label="Check: why this is flagged">Check</button>' : '') +
         '</span><b>' + r[2] + '</b>';
       out.appendChild(d);
       if (i === ROWS.length - 1) { read.hidden = true; read.disabled = false; again.hidden = false; again.focus(); }
@@ -507,6 +519,46 @@ footer a:hover{color:var(--text)}
     catch (e) { $('copied').textContent = 'Select and copy it'; }
     setTimeout(() => { $('copied').textContent = ''; }, 2500);
   });
+
+  // Toggletips: one shared bubble. Mouse hover previews it, a click or tap
+  // pins it, focus shows it for keyboard users; Escape or a click elsewhere closes it.
+  const box = $('tipbox');
+  let cur = null, pinned = false;
+  function place(btn) {
+    const r = btn.getBoundingClientRect();
+    const w = box.offsetWidth, h = box.offsetHeight;
+    const left = Math.min(Math.max(r.left + r.width / 2 - 18, 12), document.documentElement.clientWidth - w - 12);
+    const below = r.bottom + 10 + h < innerHeight || r.top - 10 - h < 0;
+    box.classList.toggle('up', !below);
+    box.style.left = left + scrollX + 'px';
+    box.style.top = (below ? r.bottom + 10 : r.top - 10 - h) + scrollY + 'px';
+    box.style.setProperty('--ax', Math.round(r.left + r.width / 2 - left - 5) + 'px');
+  }
+  function show(btn, pin) {
+    if (cur && cur !== btn) cur.setAttribute('aria-expanded', 'false');
+    cur = btn; pinned = pin;
+    box.textContent = btn.dataset.tip; box.hidden = false;
+    btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', 'tipbox');
+    place(btn);
+  }
+  function hide() {
+    if (!cur) return;
+    cur.setAttribute('aria-expanded', 'false'); cur.removeAttribute('aria-describedby');
+    cur = null; pinned = false; box.hidden = true;
+  }
+  const tipOf = (e) => e.target.closest && e.target.closest('[data-tip]');
+  document.addEventListener('pointerover', (e) => { const b = tipOf(e); if (b && e.pointerType === 'mouse' && !pinned) show(b, false); });
+  document.addEventListener('pointerout', (e) => { const b = tipOf(e); if (b && b === cur && !pinned && e.pointerType === 'mouse') hide(); });
+  document.addEventListener('click', (e) => {
+    const b = tipOf(e);
+    if (b) { if (b === cur && pinned) hide(); else show(b, true); return; }
+    hide();
+  });
+  document.addEventListener('focusin', (e) => { const b = tipOf(e); if (b && b !== cur && b.matches(':focus-visible')) show(b, false); });
+  document.addEventListener('focusout', (e) => { if (tipOf(e) === cur && !pinned) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  addEventListener('resize', () => { if (cur) place(cur); });
+  $('again').addEventListener('click', hide);
 
   $('yr').textContent = String(new Date().getFullYear());
 }
